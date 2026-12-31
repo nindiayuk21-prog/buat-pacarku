@@ -1,0 +1,123 @@
+@media (max-width: 480px) {
+    .app {
+        padding: 68px 14px 22px;
+    }
+
+    .music-pill {
+        top: 10px;
+        padding: 5px 12px 5px 6px;
+        gap: 8px;
+    }
+
+    .vinyl {
+        width: 25px;
+        height: 25px;
+    }
+
+    .music-title {
+        font-size: 12px;
+    }
+
+    .music-artist {
+        font-size: 10px;
+    }
+
+    .pin-card {
+        padding: 22px 18px 20px;
+        border-radius: 26px;
+    }
+
+    .title {
+        font-size: 22.5px;
+    }
+
+    .pin-card .title {
+        font-size: 21px;
+    }
+
+    .letter-head {
+        font-size: 20px;
+    }
+
+    .sticker {
+        width: 154px;
+        height: 154px;
+    }
+
+    .sticker-sm {
+        width: 114px;
+        height: 114px;
+    }
+
+    .sticker-gif {
+        max-width: 164px;
+        max-height: 152px;
+    }
+
+    .sticker-gif-wide {
+        max-width: 196px;
+        max-height: 150px;
+    }
+
+    .sticker-gif-mini {
+        max-width: 82px;
+        max-height: 78px;
+    }
+
+    .keypad {
+        max-width: 256px;
+        gap: 8px;
+    }
+
+    .key {
+        font-size: 18px;
+        padding: 10px 0;
+    }
+
+    .letter-box {
+        max-height: 52vh;
+        padding: 18px 16px 22px;
+    }
+
+    .letter-box p {
+        font-size: 13.3px;
+    }
+
+    .btn-primary {
+        font-size: 13.5px;
+        padding: 11px 22px;
+    }
+
+    .btn-secondary {
+        font-size: 13px;
+        padding: 10px 18px;
+    }
+}
+
+@media (max-height: 700px) {
+    .app {
+        padding-top: 62px;
+    }
+
+    .pin-card {
+        padding: 16px 18px 14px;
+    }
+
+    .pin-card .sticker-wrap {
+        min-height: 92px;
+    }
+
+    .sticker-sm {
+        width: 92px;
+        height: 92px;
+    }
+
+    .sticker-gif-mini {
+        max-width: 72px;
+        max-height: 68px;
+    }
+
+    .key {
+        padding: 8px 0;
+    }
+}

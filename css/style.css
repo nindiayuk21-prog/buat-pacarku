@@ -1,0 +1,596 @@
+:root {
+    --bg-main: #eaf5ff;
+    --bg-soft: #d9eeff;
+    --card-bg: rgba(255, 255, 255, 0.94);
+    --card-border: #b0d3f3;
+    --blue-dark: #2a5d8c;
+    --blue-title: #3172ae;
+    --blue-btn-top: #98cefc;
+    --blue-btn-bot: #74b7f2;
+    --blue-btn-edge: #589bd9;
+    --text-body: #526b82;
+    --text-muted: #7a98b3;
+    --snoopy-red: #df5c70;
+    --shadow-card: 0 12px 32px rgba(56, 118, 178, 0.11);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-body);
+    background-color: var(--bg-main);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23b8dbf7' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.52'%3E%3Cpath d='M24 22c-3-4-9-2-9 3 0 5 9 10 9 10s9-5 9-10c0-5-6-7-9-3z'/%3E%3Cpath d='M86 30c-7-5-14-3-14 2s7 7 14 2c7 5 14 3 14-2s-7-7-14-2z'/%3E%3Cpath d='M86 34l-5 10M86 34l5 10'/%3E%3Ccircle cx='30' cy='86' r='2.3' fill='%23c4e1fa' stroke='none'/%3E%3Ccircle cx='92' cy='90' r='2' fill='%23c4e1fa' stroke='none'/%3E%3Cpath d='M52 60l2-5 2 5 5 2-5 2-2 5-2-5-5-2z' fill='%23d4eafe' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 20% 15%, #f6fbff 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, #d6ebff 0%, transparent 45%);
+    background-size: 132px 132px, 100% 100%, 100% 100%;
+    overflow-x: hidden;
+}
+
+/* emoji gaya iPhone */
+.apple-emoji {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    margin: 0 0.04em;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* dekorasi melayang */
+.bg-decor,
+.burst-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-decor {
+    z-index: 0;
+}
+
+.burst-layer {
+    z-index: 30;
+}
+
+/* mini player musik */
+.music-pill {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid #b5d7f5;
+    border-radius: 999px;
+    padding: 6px 13px 6px 7px;
+    box-shadow: 0 6px 18px rgba(52, 114, 176, 0.09);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    max-width: calc(100vw - 24px);
+}
+
+.music-pill:hover {
+    transform: translateX(-50%) translateY(-1px);
+    box-shadow: 0 8px 22px rgba(52, 114, 176, 0.14);
+}
+
+.vinyl {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0 14%, #df5c70 15% 32%, #2f6ea8 33% 56%, #1f4c77 57% 100%);
+    border: 1.5px solid #9bc7ef;
+}
+
+.music-pill.playing .vinyl {
+    animation: spinSlow 4s linear infinite;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.18;
+    min-width: 0;
+}
+
+.music-title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    white-space: nowrap;
+}
+
+.music-artist {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.music-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e1f1ff;
+    color: var(--blue-title);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.yt-hidden {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    right: 0;
+    bottom: 0;
+    opacity: 0.001;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+/* container utama */
+.app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 18px 28px;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+}
+
+.page.active {
+    display: block;
+    animation: pageIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* tipografi */
+.title {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.32;
+    color: var(--blue-title);
+    letter-spacing: -0.25px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.72;
+    color: var(--text-body);
+    margin-bottom: 20px;
+}
+
+.subtitle.wide {
+    max-width: 345px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.pantun {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.85;
+    color: var(--blue-dark);
+    margin: 2px auto 22px;
+    max-width: 320px;
+}
+
+.hand-note {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--blue-dark);
+    margin: -6px 0 22px;
+}
+
+.final-love {
+    color: var(--blue-title);
+    font-size: 15.5px;
+}
+
+.heart-accent {
+    display: inline-block;
+}
+
+/* kartu pin */
+.pin-card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 30px;
+    padding: 28px 24px 24px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(8px);
+}
+
+.pin-card .title {
+    font-size: 23.5px;
+    margin-bottom: 6px;
+}
+
+.pin-card .subtitle {
+    font-size: 13.2px;
+    margin-bottom: 10px;
+}
+
+/* stiker & gif snoopy tanpa bingkai kotak */
+.sticker-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px auto 16px;
+    min-height: 148px;
+}
+
+.sticker {
+    width: 176px;
+    height: 176px;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.sticker-sm {
+    width: 128px;
+    height: 128px;
+}
+
+.sticker-gif {
+    display: block;
+    max-width: 196px;
+    max-height: 176px;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* hilangkan background putih gif biar nyatu sama biru */
+.gif-blend {
+    mix-blend-mode: multiply;
+}
+
+/* sudut lembut tipis buat gif adegan full */
+.sticker-gif-soft {
+    border-radius: 16px;
+}
+
+.sticker-gif-wide {
+    max-width: 224px;
+    max-height: 172px;
+}
+
+.sticker-gif-mini {
+    max-width: 126px;
+    max-height: 112px;
+    margin: 0 auto 6px;
+}
+
+.pin-card .sticker-wrap {
+    min-height: 118px;
+    margin: 2px auto 8px;
+}
+
+/* titik password */
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0 8px;
+}
+
+.pin-dots .dot {
+    width: 16px;
+    height: 16px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.pin-dots .dot::before {
+    content: '♡';
+    font-size: 18px;
+    line-height: 1;
+    color: #9bc7ef;
+    transition: all 0.2s ease;
+}
+
+.pin-dots .dot.filled {
+    transform: scale(1.22);
+}
+
+.pin-dots .dot.filled::before {
+    content: '♥';
+    color: var(--snoopy-red);
+}
+
+.pin-msg {
+    min-height: 22px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--snoopy-red);
+    margin-bottom: 10px;
+}
+
+/* keypad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 276px;
+    margin: 0 auto 14px;
+}
+
+.key {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    background: #ffffff;
+    border: 1.5px solid #c5e1fa;
+    border-radius: 14px;
+    padding: 11px 0;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #d6eafc;
+    transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.1s ease;
+}
+
+.key:hover {
+    background: #f2f9ff;
+}
+
+.key:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 #d6eafc;
+}
+
+.key-zero {
+    background: #e1f1ff;
+    border-color: #afd5f7;
+}
+
+.key-util {
+    font-size: 15px;
+    color: var(--text-muted);
+    background: #f7fbff;
+}
+
+.clue {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* halaman terbuka */
+.open-content {
+    padding: 10px 8px;
+}
+
+/* tombol utama & sekunder */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--blue-btn-top) 0%, var(--blue-btn-bot) 100%);
+    border: 1.5px solid var(--blue-btn-edge);
+    border-radius: 999px;
+    padding: 12px 26px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--blue-btn-edge), 0 8px 18px rgba(56, 122, 184, 0.16);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.03);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--blue-btn-edge), 0 12px 20px rgba(56, 122, 184, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--blue-btn-edge);
+}
+
+.btn-secondary {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--blue-title);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid #b1d4f4;
+    border-radius: 999px;
+    padding: 10px 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #cce3f9;
+    transition: transform 0.18s ease, background 0.15s ease;
+}
+
+.btn-secondary:hover {
+    background: #ffffff;
+}
+
+.btn-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+    margin-top: 8px;
+}
+
+.tease-msg {
+    min-height: 36px;
+    max-width: 310px;
+    margin: 14px auto 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--blue-dark);
+}
+
+/* halaman surat */
+.letter-wrap {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.letter-top {
+    margin-bottom: 10px;
+}
+
+.letter-head {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: var(--blue-title);
+}
+
+.letter-card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.letter-progress-track {
+    width: 100%;
+    height: 4px;
+    background: #e1f0ff;
+}
+
+.letter-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7cbbf5, #df5c70);
+    transition: width 0.12s linear;
+}
+
+.letter-box {
+    position: relative;
+    padding: 20px 20px 24px;
+    max-height: 52vh;
+    overflow-y: auto;
+    text-align: left;
+    scrollbar-width: thin;
+    scrollbar-color: #a9d0f2 #f2f8ff;
+}
+
+.letter-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.letter-box::-webkit-scrollbar-track {
+    background: #f2f8ff;
+    border-radius: 99px;
+    margin: 14px 0;
+}
+
+.letter-box::-webkit-scrollbar-thumb {
+    background: #a9d0f2;
+    border-radius: 99px;
+}
+
+.letter-box .letter-greeting {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--blue-title);
+    margin-bottom: 14px;
+    letter-spacing: 0.2px;
+}
+
+.letter-box p {
+    font-size: 13.7px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: var(--text-body);
+    margin-bottom: 15px;
+}
+
+.letter-box .letter-closing {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15.8px;
+    font-weight: 800;
+    color: var(--blue-title);
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 0;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+.scroll-hint {
+    position: sticky;
+    bottom: -8px;
+    margin: 14px auto -6px;
+    width: fit-content;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue-title);
+    background: rgba(230, 244, 255, 0.96);
+    border: 1.5px solid #b8daf7;
+    border-radius: 999px;
+    padding: 4px 12px;
+    transition: opacity 0.25s ease;
+}
+
+.scroll-hint.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.letter-footer {
+    margin-top: 14px;
+}

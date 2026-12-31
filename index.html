@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy new year sayanggg 💙</title>
+    <meta name="description" content="ada kejutan kecil buat kamu di tahun baru ini, buka pelan-pelan yaa">
+    <meta property="og:title" content="happy new year sayanggg 💙">
+    <meta property="og:description" content="ada kejutan kecil buat kamu, buka pelan-pelan yaa">
+    <link rel="icon" href="assest/images/snoopy-lock.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
+    <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+    <!-- mini player musik -->
+    <button type="button" class="music-pill" id="musicBtn" aria-label="Putar atau jeda lagu Until I Found You">
+        <span class="vinyl" id="vinylDisc" aria-hidden="true"></span>
+        <span class="music-info">
+            <span class="music-title">Until I Found You</span>
+            <span class="music-artist" id="musicStatus">tap buat putar · Stephen Sanchez</span>
+        </span>
+        <span class="music-icon" id="musicIcon" aria-hidden="true">▶</span>
+    </button>
+    <div class="yt-hidden" aria-hidden="true">
+        <div id="ytPlayer"></div>
+    </div>
+
+    <main class="app">
+
+        <!-- 1. HALAMAN PASSWORD -->
+        <section class="page active" id="page-pin">
+            <div class="pin-card">
+                <h1 class="title">
+                    haii sayangkuu!!<br>
+                    ada kejutan nihh <span class="heart-accent">💙</span>
+                </h1>
+                <p class="subtitle">coba masukin tanggal kita dulu yaa hihi</p>
+
+                <div class="sticker-wrap anim-float">
+                    <img src="assest/images/snoopy-lock.png" alt="Snoopy bawa surat" class="sticker sticker-sm">
+                </div>
+
+                <div class="pin-dots" id="pinDots" aria-label="Indikator password">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+
+                <p class="pin-msg" id="pinMsg" aria-live="polite"></p>
+
+                <div class="keypad" id="keypad">
+                    <button type="button" class="key" data-num="1">1</button>
+                    <button type="button" class="key" data-num="2">2</button>
+                    <button type="button" class="key" data-num="3">3</button>
+                    <button type="button" class="key" data-num="4">4</button>
+                    <button type="button" class="key" data-num="5">5</button>
+                    <button type="button" class="key" data-num="6">6</button>
+                    <button type="button" class="key" data-num="7">7</button>
+                    <button type="button" class="key" data-num="8">8</button>
+                    <button type="button" class="key" data-num="9">9</button>
+                    <button type="button" class="key key-util" id="btnClear" aria-label="Hapus semua">C</button>
+                    <button type="button" class="key key-zero" data-num="0">0</button>
+                    <button type="button" class="key key-util" id="btnBack" aria-label="Hapus satu">⌫</button>
+                </div>
+
+                <p class="clue">clue: tanggal jadian kitaa 💙</p>
+            </div>
+        </section>
+
+        <!-- 2. BERHASIL DIBUKA -->
+        <section class="page" id="page-open">
+            <div class="open-content">
+                <div class="sticker-wrap anim-peek">
+                    <img src="assest/images/snoopy-peep.gif" alt="Snoopy ngintip" class="sticker-gif gif-blend">
+                </div>
+
+                <h2 class="title">
+                    yeayy masih inget<br>
+                    dongg 😆💙
+                </h2>
+                <p class="subtitle wide">
+                    dari yang awalnya cuma "boleh kenalan" di tele,
+                    eh ternyata masih bareng sampai sekarang.
+                </p>
+
+                <button type="button" class="btn-primary" data-goto="page-ask">
+                    lanjut yukk →
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. PERTANYAAN LUCU -->
+        <section class="page" id="page-ask">
+            <div class="open-content">
+                <div class="sticker-wrap anim-bounce-soft">
+                    <img src="assest/images/snoopy-hearts.gif" alt="Snoopy penuh cinta" class="sticker-gif gif-blend">
+                </div>
+
+                <h2 class="title">
+                    sayang, tahun baru ini<br>
+                    masih mau terus sama aku kan??
+                </h2>
+                <p class="subtitle">jawab jujur yaa gaboleh salah pencet wkwk</p>
+
+                <div class="btn-row">
+                    <button type="button" class="btn-primary" id="btnYes">
+                        bolee sayangg, aku usahain yaa 💙
+                    </button>
+                    <button type="button" class="btn-secondary" id="btnThink">
+                        bentar mikir dulu
+                    </button>
+                </div>
+
+                <p class="tease-msg" id="teaseMsg" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- 4. PANTUN LUCU -->
+        <section class="page" id="page-yeay">
+            <div class="open-content">
+                <div class="sticker-wrap anim-hop">
+                    <img src="assest/images/snoopy-dance.gif" alt="Snoopy joget senang" class="sticker-gif sticker-gif-soft">
+                </div>
+
+                <h2 class="title">nah gitu dongg 😆💙</h2>
+                <p class="pantun">
+                    pergi ke toko beli sepatu,<br>
+                    pulangnya mampir beli susu.<br>
+                    dari 2023 sampe tahun baru,<br>
+                    yang paling aku sayang ya cuma kamu.
+                </p>
+
+                <button type="button" class="btn-primary" data-goto="page-hny" data-burst="true">
+                    buka suratnya yuk 💌
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. COVER 2027 -->
+        <section class="page" id="page-hny">
+            <div class="open-content">
+                <div class="sticker-wrap anim-giggle">
+                    <img src="assest/images/snoopy-newyear.gif" alt="Snoopy tahun baru bareng Woodstock" class="sticker-gif sticker-gif-wide sticker-gif-soft">
+                </div>
+
+                <h2 class="title">
+                    selamat tahun baru,<br>
+                    sayangku 💙
+                </h2>
+                <p class="subtitle wide">
+                    tahun boleh ganti terus, tapi yang pengen aku genggam tangannya,
+                    ajak makan enak, dan photobooth bareng tetep cuma kamu.
+                </p>
+
+                <button type="button" class="btn-primary" data-goto="page-letter">
+                    baca pelan-pelan yaa ♡
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. SURAT UCAPAN (SCROLL) -->
+        <section class="page" id="page-letter">
+            <div class="letter-wrap">
+                <div class="letter-top">
+                    <img src="assest/images/snoopy-hug.gif" alt="Snoopy peluk hati" class="sticker-gif sticker-gif-mini gif-blend">
+                    <h2 class="title letter-head">
+                        for my favorite person 💙
+                    </h2>
+                </div>
+
+                <div class="letter-card">
+                    <div class="letter-progress-track" aria-hidden="true">
+                        <div class="letter-progress-bar" id="letterProgress"></div>
+                    </div>
+
+                    <div class="letter-box" id="letterBox">
+                        <p class="letter-greeting" id="letterGreeting"></p>
+                        <div id="letterBody"></div>
+                        <p class="letter-closing" id="letterClosing"></p>
+                        <div class="scroll-hint" id="scrollHint">scroll pelan-pelan yaa ↓</div>
+                    </div>
+                </div>
+
+                <div class="letter-footer">
+                    <button type="button" class="btn-primary" data-goto="page-cheers" data-burst="true">
+                        lanjut dikit lagi ♡
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BUCIN PAGE -->
+        <section class="page" id="page-cheers">
+            <div class="open-content">
+                <div class="sticker-wrap anim-bounce-soft">
+                    <img src="assest/images/snoopy-kiss.gif" alt="Snoopy cium manis" class="sticker-gif gif-blend">
+                </div>
+
+                <h2 class="title">
+                    beruntung banget<br>
+                    punya kamu 🥹💙
+                </h2>
+                <p class="subtitle wide">
+                    dari sekian banyak hal yang terjadi, bisa ketemu dan dicintai sama kamu
+                    tuh hal yang paling aku syukuri. makasih yaa udah selalu ada buat aku, sayangg.
+                </p>
+                <p class="hand-note">always with you. ♡</p>
+
+                <button type="button" class="btn-primary" data-goto="page-final" data-burst="true">
+                    terakhir nihh ♡
+                </button>
+            </div>
+        </section>
+
+        <!-- 8. ENDING -->
+        <section class="page" id="page-final">
+            <div class="open-content">
+                <div class="sticker-wrap anim-shy">
+                    <img src="assest/images/snoopy-yeay.png" alt="Snoopy melambai sayang" class="sticker">
+                </div>
+
+                <h2 class="title">
+                    i love you,<br>
+                    sayangku 💙
+                </h2>
+                <p class="subtitle wide">
+                    makasih udah nemenin dari 2023 sampai sekarang.
+                    jangan jauh-jauh yaa, sehat terus dan bahagia terus.
+                </p>
+                <p class="hand-note final-love">yours, always. 💗</p>
+
+                <button type="button" class="btn-primary" id="btnReplay">
+                    ulang dari awal ↻
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/emoji.js"></script>
+    <script src="js/letters.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/password.js"></script>
+    <script src="js/interaction.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
